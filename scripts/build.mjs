@@ -17,6 +17,12 @@ if (!url || !key) {
 }
 let origin;
 try { origin = new URL(url).origin; } catch { fail(`SUPABASE_URL is not a web address: "${url}"`); }
+if (/(^|\.)supabase\.com$/.test(new URL(url).hostname)) {
+  fail('SUPABASE_URL is the Supabase dashboard address. Use the Project URL instead: it looks like https://abcdefghijkl.supabase.co');
+}
+// The Project URL is just the address. People often copy the "RESTful endpoint"
+// (…supabase.co/rest/v1/) instead, which breaks sign-in, so keep only the address.
+if (new URL(url).pathname !== '/') console.warn(`ℹ SUPABASE_URL had extra text after the address; using ${origin}`);
 const jwtRole = (() => {
   try { return JSON.parse(Buffer.from(key.split('.')[1], 'base64url').toString()).role; } catch { return null; }
 })();
@@ -29,7 +35,7 @@ fs.cpSync(path.join(root, 'public'), out, { recursive: true });
 fs.mkdirSync(path.join(out, 'vendor'), { recursive: true });
 fs.copyFileSync(path.join(root, 'node_modules/@supabase/supabase-js/dist/umd/supabase.js'), path.join(out, 'vendor/supabase.js'));
 fs.copyFileSync(path.join(root, 'node_modules/fflate/umd/index.js'), path.join(out, 'vendor/fflate.js'));
-fs.writeFileSync(path.join(out, 'config.js'), `window.IC_CONFIG = ${JSON.stringify({ url, key })};\n`);
+fs.writeFileSync(path.join(out, 'config.js'), `window.IC_CONFIG = ${JSON.stringify({ url: origin, key })};\n`);
 
 const ws = origin.replace(/^http/, 'ws');
 const csp = [

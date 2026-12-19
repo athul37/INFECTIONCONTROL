@@ -57,6 +57,7 @@ function friendly(e) {
   if (e?.code === '42501' || /row-level security/i.test(m)) return 'Your role is not allowed to do this';
   if (/Failed to fetch|NetworkError|Load failed/i.test(m)) return 'No connection. Check the internet and try again.';
   if (/Invalid login credentials/i.test(m)) return 'Wrong email or password';
+  if (/Invalid path specified in request URL/i.test(m)) return 'The app is not connected to Supabase correctly. Admin: SUPABASE_URL in Netlify must be only the Project URL (https://….supabase.co), then redeploy. See SETUP.md, step 4.';
   return m;
 }
 const must = ({ data, error }) => { if (error) throw new Error(friendly(error)); return data; };

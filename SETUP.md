@@ -36,7 +36,7 @@ Running the script again later is safe. Do that whenever `setup.sql` is updated.
 2. Turn **off** **Confirm email**, then click **Save**.
    *Why:* the free plan only sends confirmation emails to your own Supabase team, so other staff could not finish signing up. An admin approves every new account in the app instead.
 3. Left menu: **Project Settings** (gear icon) → **API Keys**. Copy and keep these two values for step 4:
-   - **Project URL**, which looks like `https://abcdefghijkl.supabase.co`. It is also shown under **Project Settings → Data API**, or when you click **Connect** at the top of the project.
+   - **Project URL**, which looks like `https://abcdefghijkl.supabase.co`. It is also shown under **Project Settings → Data API**, or when you click **Connect** at the top of the project. Use only the address ending in `.supabase.co`, not the "RESTful endpoint" ending in `/rest/v1/`.
    - **Publishable key**, which starts with `sb_publishable_…`. On older projects you will see an **anon public** key instead (a long text starting with `eyJ`). That works too.
 
 ## Step 4: Put the app on Netlify
@@ -140,6 +140,7 @@ Check usage under **Supabase → Organization → Usage**. When photo storage pa
 | Problem | Fix |
 |---|---|
 | The app says **Almost ready** | `SUPABASE_URL` / `SUPABASE_PUBLISHABLE_KEY` are missing in Netlify (step 4). Add them and redeploy. |
+| "Invalid path specified in request URL" or "not connected to Supabase correctly" | `SUPABASE_URL` in Netlify has extra text after `.supabase.co` (such as `/rest/v1/`). Change it to just the Project URL and redeploy. |
 | Sign-up says **Check your email** | **Confirm email** is still on in Supabase (step 3). Turn it off; the person can then sign in. |
 | Staff stuck on **Waiting for approval** | An admin must approve them on the Admin page, then they tap **Check again**. |
 | **Turn on notifications** says it is not switched on yet | Do step 6. |
