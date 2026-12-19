@@ -1,0 +1,13 @@
+# Netlify settings. The two values the build needs (SUPABASE_URL and
+# SUPABASE_PUBLISHABLE_KEY) are set in Netlify → Site configuration →
+# Environment variables. See SETUP.md.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"

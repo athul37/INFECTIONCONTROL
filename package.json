@@ -1,20 +1,20 @@
 {
   "name": "infection-control",
-  "version": "1.0.0",
-  "description": "Hospital infection control app: sample tracking, culture report alerts, surgical wound photos, antibiotic stewardship and follow-up.",
-  "main": "server/index.js",
+  "version": "2.0.0",
+  "description": "Hospital infection control app: sample tracking, culture report alerts, surgical wound photos, antibiotic stewardship and follow-up. Netlify + Supabase.",
   "private": true,
+  "type": "module",
   "scripts": {
-    "start": "node --disable-warning=ExperimentalWarning server/index.js",
-    "seed:demo": "node --disable-warning=ExperimentalWarning scripts/seed-demo.js",
-    "test": "node --disable-warning=ExperimentalWarning --test test/*.test.js"
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/dev.mjs",
+    "test": "node --test --test-force-exit --test-timeout=60000 \"test/*.test.mjs\""
   },
   "engines": {
-    "node": ">=22.13"
+    "node": ">=20"
   },
   "dependencies": {
-    "express": "^5.1.0",
-    "multer": "^2.0.0",
+    "@supabase/supabase-js": "^2.120.1",
+    "fflate": "^0.8.2",
     "web-push": "^3.6.7"
   }
 }
